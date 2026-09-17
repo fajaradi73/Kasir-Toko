@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <color name="colorPrimary">#006875</color>
+    <color name="colorPrimaryDark">#00363e</color>
+    <color name="colorPrimaryLight">#006875</color>
+    <color name="colorAccent">#535d7e</color>
+    <color name="textColorPrimary">#ffffff</color>
+    <color name="textColorSecondary">#787878</color>
+    <color name="iconColorPrimary">#212121</color>
+    <color name="colorBottomNavigation">#9eefff</color>
+    <color name="colorSwitchActivated">#9eefff</color>
+
+    <color name="background">#f6f6f6</color>
+    <color name="cardBackgroundColor">#ffffff</color>
+    <color name="backgroundSearch">#ffffff</color>
+    <color name="colorWhite">#fff</color>
+    <color name="colorBlack">#000</color>
+    <color name="colorBlackOverlay">#7b000000</color>
+    <color name="shimmerBG">#bdc3c7</color>
+    <color name="colorWhitePressed">#e6e6e6</color>
+    <color name="black_transparent">#AA000000</color>
+    <color name="blackTransparent">#4D000000</color>
+    <color name="greyTransparent">#77BBBBBB</color>
+    <color name="df_transparent_black_background">#80000000</color>
+</resources>

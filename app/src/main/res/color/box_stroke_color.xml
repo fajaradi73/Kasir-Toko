@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Warna garis border saat kursor aktif (focused) -->
+    <item android:state_focused="true" android:color="@color/colorPrimary" />
+    <!-- Warna saat disentuh (hovered) -->
+    <item android:state_hovered="true" android:color="@color/colorPrimary" />
+    <!-- Warna garis border default saat tidak aktif (idle) -->
+    <item android:color="@color/grey_400" />
+</selector>
