@@ -18,8 +18,7 @@ import javax.inject.Singleton
 
 /**
  * Created by fajar on 16/09/2026.
- * Email: fajar.prasetyo@jatis.com
- * Company: Jatis Solusindo
+ * Email: fajaradiprast@gmail.com
  */
 @Module
 @InstallIn(SingletonComponent::class)

@@ -1,10 +1,9 @@
 package com.flibrary.kasirtoko.ui.home
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.flibrary.kasirtoko.R
 import com.flibrary.kasirtoko.databinding.ActivityHomeBinding
@@ -14,6 +13,7 @@ import com.flibrary.kasirtoko.ui.menu.MenuFragment
 import com.flibrary.kasirtoko.ui.setting.SettingFragment
 import com.flibrary.kasirtoko.ui.transaction.TransactionFragment
 import com.flibrary.kasirtoko.util.Constant
+import com.flibrary.kasirtoko.util.applySystemBarsPadding
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -26,53 +26,82 @@ class HomeActivity : BaseActivity() {
 
     private val viewModel: HomeViewModel by viewModels()
 
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         homeBinding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(homeBinding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
-            insets
-        }
+        homeBinding.main.applySystemBarsPadding(applyBottom = false)
         setToolbar()
         setUi()
+        handleTargetTab(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleTargetTab(intent)
     }
 
     fun setToolbar() {
         setSupportActionBar(homeBinding.toolbar)
-        homeBinding.toolbar.title = "Kasir Toko"
+        supportActionBar?.title = getString(R.string.menu)
+    }
+
+    private fun handleTargetTab(intent: Intent?) {
+        val targetTab = intent?.getStringExtra(EXTRA_TARGET_TAB) ?: return
+        when (targetTab) {
+            Constant.TRANSACTION -> {
+                homeBinding.navView.selectedItemId = R.id.action_trx
+                (fragmentManager.findFragmentByTag(Constant.TRANSACTION) as? TransactionFragment)?.refreshOrders()
+            }
+            Constant.MENU -> {
+                homeBinding.navView.selectedItemId = R.id.action_menu
+                (fragmentManager.findFragmentByTag(Constant.MENU) as? MenuFragment)?.refreshProducts()
+            }
+            Constant.HISTORY -> {
+                homeBinding.navView.selectedItemId = R.id.action_history
+            }
+            Constant.SETTING -> {
+                homeBinding.navView.selectedItemId = R.id.action_setting
+            }
+        }
     }
 
     fun setUi() {
-
         homeBinding.navView.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.action_menu -> {
-                    currentFragment = viewModel.addFragment(MenuFragment(),Constant.MENU,fragmentManager,homeBinding)
+                    supportActionBar?.title = getString(R.string.menu)
+                    currentFragment = viewModel.addFragment(MenuFragment(), Constant.MENU, fragmentManager, homeBinding)
                     return@setOnItemSelectedListener true
                 }
 
                 R.id.action_trx -> {
-                    currentFragment = viewModel.addFragment(TransactionFragment(),Constant.TRANSACTION,fragmentManager,homeBinding)
+                    supportActionBar?.title = getString(R.string.pesanan)
+                    currentFragment = viewModel.addFragment(TransactionFragment(), Constant.TRANSACTION, fragmentManager, homeBinding)
                     return@setOnItemSelectedListener true
                 }
 
                 R.id.action_history -> {
-                    currentFragment = viewModel.addFragment(HistoryFragment(),Constant.HISTORY,fragmentManager,homeBinding)
+                    supportActionBar?.title = getString(R.string.riwayat)
+                    currentFragment = viewModel.addFragment(HistoryFragment(), Constant.HISTORY, fragmentManager, homeBinding)
                     return@setOnItemSelectedListener true
                 }
 
                 R.id.action_setting -> {
-                    currentFragment = viewModel.addFragment(SettingFragment(),Constant.SETTING,fragmentManager,homeBinding)
+                    supportActionBar?.title = getString(R.string.pengaturan)
+                    currentFragment = viewModel.addFragment(SettingFragment(), Constant.SETTING, fragmentManager, homeBinding)
                     return@setOnItemSelectedListener true
                 }
             }
             return@setOnItemSelectedListener false
         }
         homeBinding.navView.selectedItemId = R.id.action_menu
+    }
+
+    companion object {
+        const val EXTRA_TARGET_TAB = "extra_target_tab"
     }
 }

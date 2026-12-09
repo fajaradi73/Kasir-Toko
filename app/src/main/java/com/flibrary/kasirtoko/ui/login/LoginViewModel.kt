@@ -28,8 +28,9 @@ class LoginViewModel @Inject constructor(
         _loginResult.value = LoginResult.Loading
         viewModelScope.launch {
             val result = userRepository.login(userId, password)
-            result.onSuccess {
-                _loginResult.value = LoginResult.Success("Login berhasil! Selamat datang di Kasir Toko.")
+            result.onSuccess { session ->
+                val name = session.fullname.ifBlank { session.username }
+                _loginResult.value = LoginResult.Success("Selamat datang, $name!")
             }.onFailure { exception ->
                 _loginResult.value = LoginResult.Error(exception.message ?: "Verifikasi login gagal!")
             }

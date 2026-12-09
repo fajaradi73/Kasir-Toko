@@ -1,62 +1,134 @@
 package com.flibrary.kasirtoko.ui.history
 
+import android.graphics.Color
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.flibrary.kasirtoko.R
+import com.flibrary.kasirtoko.databinding.FragmentHistoryBinding
+import com.flibrary.kasirtoko.ui.common.OrderAdapter
+import com.flibrary.kasirtoko.ui.common.OrderDetailActivity
+import com.flibrary.kasirtoko.util.applySegmentTabStyle
 import dagger.hilt.android.AndroidEntryPoint
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [HistoryFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 @AndroidEntryPoint
 class HistoryFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
+    private var _binding: FragmentHistoryBinding? = null
+    private val binding get() = requireNotNull(_binding) { "FragmentHistoryBinding is only valid between onCreateView and onDestroyView." }
+
+    private val viewModel: HistoryViewModel by viewModels()
+    private lateinit var orderAdapter: OrderAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentHistoryBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        setupRecyclerView()
+        setupListeners()
+        setupObservers()
+        updateFilterTabs(HistoryFilter.ALL)
+        viewModel.loadHistory()
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden && _binding != null) {
+            viewModel.loadHistory()
         }
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_history, container, false)
+    private fun setupRecyclerView() {
+        orderAdapter = OrderAdapter(
+            showActions = false,
+            onItemClick = { order ->
+                startActivity(OrderDetailActivity.createIntent(requireContext(), order))
+            }
+        )
+        binding.rvHistory.apply {
+            layoutManager = LinearLayoutManager(requireContext())
+            adapter = orderAdapter
+        }
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment HistoryFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            HistoryFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
+    private fun setupListeners() {
+        binding.swipeRefresh.setColorSchemeResources(R.color.colorPrimary)
+        binding.swipeRefresh.setOnRefreshListener {
+            viewModel.loadHistory()
+        }
+        binding.btnRetry.setOnClickListener {
+            viewModel.loadHistory()
+        }
+
+        binding.tabHistoryAll.setOnClickListener { viewModel.setFilter(HistoryFilter.ALL) }
+        binding.tabHistoryCompleted.setOnClickListener { viewModel.setFilter(HistoryFilter.COMPLETED) }
+        binding.tabHistoryCancelled.setOnClickListener { viewModel.setFilter(HistoryFilter.CANCELLED) }
+    }
+
+    private fun setupObservers() {
+        viewModel.filterCounts.observe(viewLifecycleOwner) { counts ->
+            binding.tabHistoryAll.text = "Semua (${counts.all})"
+            binding.tabHistoryCompleted.text = "Selesai (${counts.completed})"
+            binding.tabHistoryCancelled.text = "Batal (${counts.cancelled})"
+        }
+
+        viewModel.activeFilter.observe(viewLifecycleOwner) { filter ->
+            updateFilterTabs(filter)
+        }
+
+        viewModel.uiState.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                is HistoryUiState.Loading -> {
+                    if (!binding.swipeRefresh.isRefreshing) {
+                        binding.progressBar.visibility = View.VISIBLE
+                    }
+                    binding.llEmptyState.visibility = View.GONE
+                }
+                is HistoryUiState.Success -> {
+                    binding.swipeRefresh.isRefreshing = false
+                    binding.progressBar.visibility = View.GONE
+                    orderAdapter.submitList(state.orders)
+                    if (state.orders.isEmpty()) {
+                        binding.llEmptyState.visibility = View.VISIBLE
+                        binding.tvEmptyMessage.text = getString(R.string.tidak_ada_riwayat)
+                    } else {
+                        binding.llEmptyState.visibility = View.GONE
+                    }
+                }
+                is HistoryUiState.Error -> {
+                    binding.swipeRefresh.isRefreshing = false
+                    binding.progressBar.visibility = View.GONE
+                    binding.llEmptyState.visibility = View.VISIBLE
+                    binding.tvEmptyMessage.text = state.message
                 }
             }
+        }
+    }
+
+    private fun updateFilterTabs(selected: HistoryFilter) {
+        val primary = ContextCompat.getColor(requireContext(), R.color.colorPrimary)
+        val green = Color.parseColor("#2E7D32")
+        val red = Color.parseColor("#D32F2F")
+
+        binding.tabHistoryAll.applySegmentTabStyle(selected == HistoryFilter.ALL, primary)
+        binding.tabHistoryCompleted.applySegmentTabStyle(selected == HistoryFilter.COMPLETED, green)
+        binding.tabHistoryCancelled.applySegmentTabStyle(selected == HistoryFilter.CANCELLED, red)
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

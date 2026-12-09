@@ -3,8 +3,7 @@ package com.flibrary.kasirtoko.ui.home
 
 /**
  * Created by fajar on 17/09/2026.
- * Email: fajar.prasetyo@jatis.com
- * Company: Jatis Solusindo
+ * Email: fajaradiprast@gmail.com
  */
 
 sealed class HomeResult {

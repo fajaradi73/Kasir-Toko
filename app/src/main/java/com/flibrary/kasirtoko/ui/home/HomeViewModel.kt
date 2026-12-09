@@ -11,8 +11,7 @@ import javax.inject.Inject
 
 /**
  * Created by fajar on 17/09/2026.
- * Email: fajar.prasetyo@jatis.com
- * Company: Jatis Solusindo
+ * Email: fajaradiprast@gmail.com
  */
 @HiltViewModel
 class HomeViewModel @Inject constructor() : ViewModel() {

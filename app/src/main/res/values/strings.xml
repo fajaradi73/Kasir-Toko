@@ -1,6 +1,5 @@
 <resources>
-    <string name="app_name">Kasir Toko</string>
-    <string name="user_id">User ID</string>
+    <string name="user_id">Username / Email</string>
     <string name="password">Password</string>
     <string name="login">Login</string>
     <string name="logo">Logo</string>
@@ -8,6 +7,91 @@
     <string name="riwayat">Riwayat</string>
     <string name="pesanan">Pesanan</string>
     <string name="menu">Menu</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Menu Produk & Detail -->
+    <string name="cari_produk">Cari produk atau barcode...</string>
+    <string name="tidak_ada_produk">Belum ada produk tersedia</string>
+    <string name="coba_lagi">Coba Lagi</string>
+    <string name="buat_pesanan">Checkout</string>
+    <string name="detail_produk">Detail Produk</string>
+    <string name="stok_tersedia">Stok Tersedia</string>
+    <string name="stok_habis">Stok Habis</string>
+    <string name="barcode">Barcode</string>
+    <string name="deskripsi">Deskripsi</string>
+    <string name="tambah_ke_keranjang">Tambah ke Keranjang</string>
+    <string name="perbarui_keranjang">Perbarui Keranjang</string>
+    <string name="hapus_dari_keranjang">Hapus dari Keranjang</string>
+
+    <!-- Checkout & Sukses -->
+    <string name="checkout">Checkout</string>
+    <string name="ringkasan_pesanan">Ringkasan Pesanan</string>
+    <string name="konfirmasi_pesanan">Konfirmasi Pesanan</string>
+    <string name="tipe_pesanan">Tipe Pesanan</string>
+    <string name="dine_in">Makan di Tempat (Dine In)</string>
+    <string name="takeaway">Bawa Pulang (Takeaway)</string>
+    <string name="nomor_meja_hint">Nomor Meja (contoh: 08)</string>
+    <string name="no_order_ojol_hint">No. Order / Kode Pin Driver (opsional)</string>
+    <string name="ojol_payment_info">Pembayaran otomatis tercatat melalui platform Ojol.</string>
+    <string name="simpan_pesanan_ojol">Simpan Pesanan Ojol</string>
+    <string name="nama_pelanggan_hint">Nama Pelanggan (opsional)</string>
+    <string name="metode_pembayaran">Metode Pembayaran</string>
+    <string name="diskon_hint">Diskon (Rp, opsional)</string>
+    <string name="jumlah_bayar_hint">Nominal Bayar (Rp)</string>
+    <string name="catatan_hint">Catatan (opsional)</string>
+    <string name="batal">Batal</string>
+    <string name="proses_pesanan">Proses Pesanan</string>
+    <string name="bayar_dan_buat_pesanan">Bayar &amp; Buat Pesanan</string>
+    <string name="lanjut_ke_pembayaran">Lanjut ke Pembayaran</string>
+    <string name="menunggu_pembayaran">Menunggu Pembayaran</string>
+    <string name="menunggu_pembayaran_badge">MENUNGGU PEMBAYARAN</string>
+    <string name="memeriksa_pembayaran_otomatis">Memeriksa pembayaran secara otomatis...</string>
+    <string name="scan_qris_title">Scan QRIS untuk Membayar</string>
+    <string name="scan_qris_desc">Dapat dibayar menggunakan GoPay, OVO, DANA, ShopeePay, dan m-Banking.</string>
+    <string name="sandbox_simulator_hint">Mode DEV (Midtrans Sandbox): Salin URL QR lalu paste di simulator.sandbox.midtrans.com/qris/index untuk simulasi bayar sukses.</string>
+    <string name="salin_url_qr_sandbox">Salin URL QR (Sandbox)</string>
+    <string name="instruksi_debit_title">Pembayaran Kartu Debit / EDC</string>
+    <string name="instruksi_debit_desc">Silakan lakukan gesek atau tap kartu pada mesin EDC sesuai nominal di atas, lalu tekan tombol konfirmasi setelah transaksi disetujui.</string>
+    <string name="instruksi_transfer_title">Pembayaran Transfer Bank</string>
+    <string name="instruksi_transfer_desc">Pastikan dana transfer telah masuk sesuai nominal di atas, lalu tekan tombol konfirmasi.</string>
+    <string name="referensi_edc_hint">No. Referensi / Approval Code (opsional)</string>
+    <string name="konfirmasi_pembayaran_masuk">Konfirmasi Pembayaran Masuk</string>
+    <string name="batalkan_pembayaran">Batalkan</string>
+    <string name="cek_status">Cek Status</string>
+    <string name="checkout_berhasil">Checkout Berhasil!</string>
+    <string name="checkout_berhasil_desc">Pesanan berhasil disimpan dan sedang dalam proses (In Progress).</string>
+    <string name="struk_pesanan">STRUK PESANAN</string>
+    <string name="print_struk">Print Struk</string>
+    <string name="preview_struk">Preview Struk</string>
+    <string name="cetak_sekarang">Print Sekarang</string>
+    <string name="kembali">Kembali</string>
+    <string name="kembali_ke_menu">Kembali ke Menu</string>
+    <string name="lihat_pesanan">Lihat Pesanan</string>
+
+    <!-- Pesanan, Detail & Riwayat -->
+    <string name="detail_pesanan">Detail Pesanan</string>
+    <string name="daftar_item">Daftar Item</string>
+    <string name="pelanggan">Pelanggan</string>
+    <string name="kasir">Kasir</string>
+    <string name="subtotal">Subtotal</string>
+    <string name="diskon">Diskon</string>
+    <string name="pajak">Pajak</string>
+    <string name="grand_total">Grand Total</string>
+    <string name="dibayar">Dibayar</string>
+    <string name="kembalian">Kembalian</string>
+    <string name="tidak_ada_pesanan">Belum ada pesanan yang sedang diproses</string>
+    <string name="tidak_ada_riwayat">Belum ada riwayat pesanan selesai atau batal</string>
+    <string name="selesaikan">Selesaikan</string>
+    <string name="batalkan">Batalkan</string>
+    <string name="semua">Semua</string>
+    <string name="selesai">Selesai</string>
+    <string name="dibatalkan">Batal</string>
+
+    <!-- Pengaturan -->
+    <string name="profile">Profil</string>
+    <string name="profile_desc">Lihat informasi akun yang sedang login</string>
+    <string name="copyright">Copyright</string>
+    <string name="copyright_desc">Informasi hak cipta &amp; versi aplikasi</string>
+    <string name="keluar">Keluar</string>
+    <string name="keluar_desc">Logout dari akun saat ini</string>
+    <string name="copyright_footer">© 2026 Kasir Toko - Fajar Productions. All rights reserved.</string>
 </resources>
